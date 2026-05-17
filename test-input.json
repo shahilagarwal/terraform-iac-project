@@ -1,0 +1,4 @@
+{
+  "resource_type": "aws_db_instance",
+  "publicly_accessible": true
+}
