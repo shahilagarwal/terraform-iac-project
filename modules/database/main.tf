@@ -38,7 +38,7 @@ resource "aws_db_instance" "mysql" {
   storage_encrypted = true
 
   tags = {
-    Name = "${var.environment}-mysql-db"
+    Name        = "${var.environment}-mysql-db"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"

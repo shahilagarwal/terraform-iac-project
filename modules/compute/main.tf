@@ -4,7 +4,7 @@ resource "aws_instance" "web_server" {
   subnet_id              = var.public_subnet_id
   vpc_security_group_ids = [var.ec2_security_group_id]
 
-  key_name = var.key_name
+  key_name             = var.key_name
   iam_instance_profile = var.instance_profile_name
 
   associate_public_ip_address = true
@@ -18,7 +18,7 @@ resource "aws_instance" "web_server" {
               EOF
 
   tags = {
-    Name = "${var.environment}-web-server"
+    Name        = "${var.environment}-web-server"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"

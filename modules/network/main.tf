@@ -4,7 +4,7 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 
   tags = {
-    Name = "${var.environment}-vpc"
+    Name        = "${var.environment}-vpc"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -18,7 +18,7 @@ resource "aws_subnet" "public_1" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.environment}-public-1"
+    Name        = "${var.environment}-public-1"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -32,7 +32,7 @@ resource "aws_subnet" "public_2" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.environment}-public-2"
+    Name        = "${var.environment}-public-2"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -45,7 +45,7 @@ resource "aws_subnet" "private_1" {
   availability_zone = "eu-north-1a"
 
   tags = {
-    Name = "${var.environment}-private-1"
+    Name        = "${var.environment}-private-1"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -58,7 +58,7 @@ resource "aws_subnet" "private_2" {
   availability_zone = "eu-north-1b"
 
   tags = {
-    Name = "${var.environment}-private-2"
+    Name        = "${var.environment}-private-2"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -69,7 +69,7 @@ resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "${var.environment}-igw"
+    Name        = "${var.environment}-igw"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -80,7 +80,7 @@ resource "aws_eip" "nat_eip" {
   domain = "vpc"
 
   tags = {
-    Name = "${var.environment}-nat-eip"
+    Name        = "${var.environment}-nat-eip"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -92,7 +92,7 @@ resource "aws_nat_gateway" "nat" {
   subnet_id     = aws_subnet.public_1.id
 
   tags = {
-    Name = "${var.environment}-nat"
+    Name        = "${var.environment}-nat"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -110,7 +110,7 @@ resource "aws_route_table" "public_rt" {
   }
 
   tags = {
-    Name = "${var.environment}-public-rt"
+    Name        = "${var.environment}-public-rt"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
@@ -126,7 +126,7 @@ resource "aws_route_table" "private_rt" {
   }
 
   tags = {
-    Name = "${var.environment}-private-rt"
+    Name        = "${var.environment}-private-rt"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"

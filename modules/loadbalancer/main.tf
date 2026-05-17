@@ -11,7 +11,7 @@ resource "aws_lb" "alb" {
   ]
 
   tags = {
-    Name = "${var.environment}-alb"
+    Name        = "${var.environment}-alb"
     Environment = var.environment
     ManagedBy   = "Terraform"
     Project     = "Capgemini-IaC-Project"
